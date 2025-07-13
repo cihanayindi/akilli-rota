@@ -1,0 +1,74 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id             String   @id @default(cuid())
+  companyName    String   @map("company_name")
+  contactPerson  String?  @map("contact_person")
+  phone          String?
+  notes          String?
+  address        Json     // Flexible address structure
+  coordinates    Json?    // {lat: number, lng: number}
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  routeStops     RouteStop[]
+  
+  @@map("customers")
+}
+
+model Route {
+  id            String      @id @default(cuid())
+  name          String?
+  startLocation Json?       @map("start_location") // Can be coordinates or customer_id
+  status        RouteStatus @default(DRAFT)
+  totalDistance Decimal?    @map("total_distance") @db.Decimal(10, 2)
+  totalDuration Int?        @map("total_duration") // in minutes
+  totalPayments Decimal?    @map("total_payments") @db.Decimal(10, 2)
+  createdAt     DateTime    @default(now()) @map("created_at")
+  completedAt   DateTime?   @map("completed_at")
+  
+  // Relations
+  stops         RouteStop[]
+  
+  @@map("routes")
+}
+
+model RouteStop {
+  id               String     @id @default(cuid())
+  routeId          String     @map("route_id")
+  customerId       String     @map("customer_id")
+  stopOrder        Int        @map("stop_order")
+  status           StopStatus @default(PENDING)
+  paymentCollected Decimal?   @map("payment_collected") @db.Decimal(10, 2)
+  completedAt      DateTime?  @map("completed_at")
+  notes            String?
+  
+  // Relations
+  route            Route      @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  customer         Customer   @relation(fields: [customerId], references: [id])
+  
+  @@map("route_stops")
+}
+
+enum RouteStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+}
+
+enum StopStatus {
+  PENDING
+  COMPLETED
+  SKIPPED
+}
