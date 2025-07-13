@@ -9,7 +9,7 @@ export interface Coordinates {
 export interface Address {
   text: string;
   coordinates: Coordinates;
-  method: 'manual' | 'map' | 'location' | 'link';
+  method: 'manual' | 'map' | 'location';
 }
 
 // Customer types
@@ -18,6 +18,8 @@ export type CustomerWithStops = Customer & {
     route: Route;
   })[];
 };
+
+export type CustomerListItem = Customer;
 
 export interface CustomerCreateInput {
   companyName: string;

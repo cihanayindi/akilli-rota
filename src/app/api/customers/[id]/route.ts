@@ -18,7 +18,11 @@ export async function GET(request: NextRequest, { params }: Params) {
           include: {
             route: true
           },
-          orderBy: { createdAt: 'desc' }
+          orderBy: { 
+            route: {
+              createdAt: 'desc'
+            }
+          }
         }
       }
     });

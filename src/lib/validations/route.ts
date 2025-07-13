@@ -10,7 +10,11 @@ export const RouteSchema = z.object({
   customerIds: z.array(z.string().cuid())
     .min(1, 'At least one customer is required')
     .max(12, 'Maximum 12 customers allowed per route'),
-  startLocation: z.union([CoordinatesSchema, z.string()]).optional()
+  startLocation: z.union([
+    CoordinatesSchema, 
+    z.literal('current'),
+    z.string().cuid()
+  ]).optional()
 });
 
 export const RouteUpdateSchema = z.object({
