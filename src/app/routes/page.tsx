@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { RouteWithStops } from '@/lib/types';
 import { RouteCard } from '@/components/routes/RouteCard';
@@ -10,11 +10,7 @@ export default function RoutesPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | 'DRAFT' | 'ACTIVE' | 'COMPLETED'>('all');
 
-  useEffect(() => {
-    fetchRoutes();
-  }, [filter]);
-
-  const fetchRoutes = async () => {
+  const fetchRoutes = useCallback(async () => {
     try {
       setLoading(true);
       const params = new URLSearchParams();
@@ -33,9 +29,13 @@ export default function RoutesPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter]);
 
-  const handleDelete = async (routeId: string) => {
+  useEffect(() => {
+    fetchRoutes();
+  }, [fetchRoutes]);
+
+  const handleDelete = useCallback(async (routeId: string) => {
     if (!confirm('Bu rotayı silmek istediğinizden emin misiniz?')) {
       return;
     }
@@ -46,7 +46,7 @@ export default function RoutesPage() {
       });
 
       if (response.ok) {
-        setRoutes(routes.filter(r => r.id !== routeId));
+        setRoutes(prev => prev.filter(r => r.id !== routeId));
       } else {
         const data = await response.json();
         alert('Rota silinemedi: ' + data.error);
@@ -55,18 +55,21 @@ export default function RoutesPage() {
       console.error('Error deleting route:', error);
       alert('Rota silinirken hata oluştu');
     }
-  };
+  }, []);
 
-  const getFilterCounts = () => {
+  // Memoize filter counts to avoid recalculation on every render
+  const counts = useMemo(() => {
     const all = routes.length;
     const draft = routes.filter(r => r.status === 'DRAFT').length;
     const active = routes.filter(r => r.status === 'ACTIVE').length;
     const completed = routes.filter(r => r.status === 'COMPLETED').length;
     return { all, draft, active, completed };
-  };
+  }, [routes]);
 
-  const counts = getFilterCounts();
-  const filteredRoutes = filter === 'all' ? routes : routes.filter(r => r.status === filter);
+  // Memoize filtered routes
+  const filteredRoutes = useMemo(() => {
+    return filter === 'all' ? routes : routes.filter(r => r.status === filter);
+  }, [routes, filter]);
 
   return (
     <div className="container mx-auto px-4 py-8">
