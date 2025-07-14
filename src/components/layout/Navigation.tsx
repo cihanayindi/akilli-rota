@@ -66,15 +66,15 @@ export function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                  'flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 hover-lift focus-ring',
                   isActivePath(item.href)
-                    ? 'bg-blue-100 text-blue-700'
+                    ? 'bg-blue-100 text-blue-700 shadow-md'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                 )}
               >

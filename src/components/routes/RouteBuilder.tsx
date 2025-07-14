@@ -8,6 +8,8 @@ import { CustomerSelector } from './CustomerSelector';
 import { StartingPointSelector } from './StartingPointSelector';
 import { RouteMap } from './RouteMap';
 import { RouteSummary } from './RouteSummary';
+import { LoadingButton } from '@/components/ui/LoadingSpinner';
+import { useToast } from '@/components/ui/Toast';
 
 interface RouteBuilderProps {
   customers: CustomerListItem[];
@@ -18,6 +20,7 @@ interface RouteBuilderProps {
 export function RouteBuilder({ customers, preselectedCustomerId, onRouteCreated }: RouteBuilderProps) {
   const [selectedCustomers, setSelectedCustomers] = useState<CustomerListItem[]>([]);
   const [startingPoint, setStartingPoint] = useState<'current' | string>('current');
+  const { showSuccess, showError, showInfo } = useToast();
   const [routeName, setRouteName] = useState<string>('');
   const [optimizedRoute, setOptimizedRoute] = useState<OptimizedRouteResult | null>(null);
   const [optimizing, setOptimizing] = useState(false);
@@ -304,47 +307,31 @@ export function RouteBuilder({ customers, preselectedCustomerId, onRouteCreated 
         {selectedCustomers.length > 0 && (
           <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8">
             <div className="space-y-4">
-              <button
+              <LoadingButton
                 onClick={handleOptimizeRoute}
-                disabled={optimizing || !mapsLoaded}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-300 disabled:to-gray-400 text-white py-4 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:transform-none disabled:hover:shadow-lg"
+                loading={optimizing}
+                disabled={!mapsLoaded}
+                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-300 disabled:to-gray-400 text-white py-4 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:transform-none disabled:hover:shadow-lg focus-ring"
               >
-                {optimizing ? (
-                  <>
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
-                    Optimize Ediliyor...
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Rotayı Optimize Et
-                  </>
-                )}
-              </button>
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Rotayı Optimize Et
+              </LoadingButton>
 
               {optimizedRoute && (
                 <>
-                  <button
+                  <LoadingButton
                     onClick={handleSaveRoute}
+                    loading={saving}
                     disabled={saving}
                     className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-300 disabled:to-gray-400 text-white py-4 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:transform-none disabled:hover:shadow-lg"
                   >
-                    {saving ? (
-                      <>
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-3"></div>
-                        Kaydediliyor...
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        Rotayı Kaydet
-                      </>
-                    )}
-                  </button>
+                    <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Rotayı Kaydet
+                  </LoadingButton>
 
                   <button
                     onClick={handleClearRoute}

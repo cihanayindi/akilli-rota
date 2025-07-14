@@ -3,6 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { RouteWithStops, RouteStatus } from '@/lib/types';
+import { HoverLift, FadeIn } from '@/components/ui/Animations';
+import { useToast } from '@/components/ui/Toast';
 
 interface RouteCardProps {
   route: RouteWithStops;
@@ -10,6 +12,7 @@ interface RouteCardProps {
 }
 
 export const RouteCard = React.memo(function RouteCard({ route, onDelete }: RouteCardProps) {
+  const { showSuccess, showError } = useToast();
   const getStatusColor = (status: RouteStatus) => {
     switch (status) {
       case 'DRAFT':
@@ -67,8 +70,19 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
   const completedStops = route.stops.filter(stop => stop.status === 'COMPLETED').length;
   const completionPercentage = route.stops.length > 0 ? (completedStops / route.stops.length) * 100 : 0;
 
+  const handleDelete = async () => {
+    try {
+      await onDelete(route.id);
+      showSuccess(`Rota "${route.name || `Rota ${route.id.slice(-6)}`}" başarıyla silindi`);
+    } catch (error) {
+      showError('Rota silinirken bir hata oluştu');
+    }
+  };
+
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 touch-manipulation">
+    <HoverLift>
+      <FadeIn>
+        <div className="bg-white border border-gray-200 rounded-xl shadow-lg transition-all duration-300 touch-manipulation overflow-hidden group">
       <div className="p-4 sm:p-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 gap-3">
@@ -115,8 +129,8 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
             )}
             
             <button
-              onClick={() => onDelete(route.id)}
-              className="text-red-600 hover:text-red-700 hover:bg-red-50 p-3 sm:p-2 rounded-lg transition-colors touch-manipulation"
+              onClick={handleDelete}
+              className="text-red-600 hover:text-red-700 hover:bg-red-50 p-3 sm:p-2 rounded-lg transition-colors touch-manipulation button-press"
               title="Sil"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -265,6 +279,8 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
           </div>
         </div>
       </div>
-    </div>
+        </div>
+      </FadeIn>
+    </HoverLift>
   );
 });
