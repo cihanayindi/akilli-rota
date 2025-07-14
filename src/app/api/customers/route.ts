@@ -7,19 +7,46 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
+    const page = parseInt(searchParams.get('page') || '1');
+    const limit = parseInt(searchParams.get('limit') || '50');
+    const skip = (page - 1) * limit;
     
-    const customers = await prisma.customer.findMany({
-      where: search ? {
-        OR: [
-          { companyName: { contains: search, mode: 'insensitive' } },
-          { contactPerson: { contains: search, mode: 'insensitive' } },
-          { phone: { contains: search } }
-        ]
-      } : {},
-      orderBy: { createdAt: 'desc' }
-    });
+    const where = search ? {
+      OR: [
+        { companyName: { contains: search, mode: 'insensitive' } },
+        { contactPerson: { contains: search, mode: 'insensitive' } },
+        { phone: { contains: search } }
+      ]
+    } : {};
 
-    return NextResponse.json({ customers });
+    // Use parallel queries for better performance
+    const [customers, totalCount] = await Promise.all([
+      prisma.customer.findMany({
+        where,
+        select: {
+          id: true,
+          companyName: true,
+          contactPerson: true,
+          phone: true,
+          address: true,
+          createdAt: true
+        },
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take: limit
+      }),
+      prisma.customer.count({ where })
+    ]);
+
+    return NextResponse.json({ 
+      customers,
+      pagination: {
+        page,
+        limit,
+        total: totalCount,
+        pages: Math.ceil(totalCount / limit)
+      }
+    });
   } catch (error) {
     console.error('Error fetching customers:', error);
     return NextResponse.json(

@@ -68,32 +68,32 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
   const completionPercentage = route.stops.length > 0 ? (completedStops / route.stops.length) * 100 : 0;
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-      <div className="p-6">
+    <div className="bg-white border border-gray-200 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 touch-manipulation">
+      <div className="p-4 sm:p-6">
         {/* Header */}
-        <div className="flex items-start justify-between mb-3">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 gap-3">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3">
-              <h3 className="text-xl font-bold text-gray-900 truncate">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 truncate">
                 {route.name || `Rota ${route.id.slice(-6)}`}
               </h3>
-              <span className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-semibold border-2 ${getStatusColor(route.status)}`}>
+              <span className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-semibold border-2 self-start ${getStatusColor(route.status)}`}>
                 {getStatusText(route.status)}
               </span>
             </div>
             <div className="flex items-center mt-2 text-sm text-gray-600">
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              {formatDate(route.createdAt)}
+              <span className="truncate">{formatDate(route.createdAt)}</span>
             </div>
           </div>
           
-          {/* Actions */}
-          <div className="flex items-center space-x-1 ml-4">
+          {/* Actions - Larger touch targets for mobile */}
+          <div className="flex items-center space-x-2 self-start">
             <Link
               href={`/routes/${route.id}`}
-              className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 p-2 rounded-lg transition-colors"
+              className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 p-3 sm:p-2 rounded-lg transition-colors touch-manipulation"
               title="Rota Detayları"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
             {route.status === 'DRAFT' && (
               <Link
                 href={`/routes/new?edit=${route.id}`}
-                className="text-green-600 hover:text-green-700 hover:bg-green-50 p-2 rounded-lg transition-colors"
+                className="text-green-600 hover:text-green-700 hover:bg-green-50 p-3 sm:p-2 rounded-lg transition-colors touch-manipulation"
                 title="Düzenle"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -116,7 +116,7 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
             
             <button
               onClick={() => onDelete(route.id)}
-              className="text-red-600 hover:text-red-700 hover:bg-red-50 p-2 rounded-lg transition-colors"
+              className="text-red-600 hover:text-red-700 hover:bg-red-50 p-3 sm:p-2 rounded-lg transition-colors touch-manipulation"
               title="Sil"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,36 +126,36 @@ export const RouteCard = React.memo(function RouteCard({ route, onDelete }: Rout
           </div>
         </div>
 
-        {/* Route Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="bg-gray-50 rounded-lg p-3 text-center border border-gray-200">
-            <div className="text-2xl font-bold text-gray-800">{route.stops.length}</div>
-            <div className="text-sm text-gray-600 font-medium">Durak</div>
+        {/* Route Stats - Mobile optimized */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:grid-cols-4">
+          <div className="bg-gray-50 rounded-lg p-2.5 sm:p-3 text-center border border-gray-200">
+            <div className="text-xl sm:text-2xl font-bold text-gray-800">{route.stops.length}</div>
+            <div className="text-xs sm:text-sm text-gray-600 font-medium">Durak</div>
           </div>
           
-          <div className="bg-blue-50 rounded-lg p-3 text-center border border-blue-200">
-            <div className="text-2xl font-bold text-blue-700">
+          <div className="bg-blue-50 rounded-lg p-2.5 sm:p-3 text-center border border-blue-200">
+            <div className="text-xl sm:text-2xl font-bold text-blue-700 truncate">
               {formatDistance(route.totalDistance)}
             </div>
-            <div className="text-sm text-blue-600 font-medium">Mesafe</div>
+            <div className="text-xs sm:text-sm text-blue-600 font-medium">Mesafe</div>
           </div>
           
-          <div className="bg-green-50 rounded-lg p-3 text-center border border-green-200">
-            <div className="text-2xl font-bold text-green-700">
+          <div className="bg-green-50 rounded-lg p-2.5 sm:p-3 text-center border border-green-200">
+            <div className="text-xl sm:text-2xl font-bold text-green-700 truncate">
               {formatDuration(route.totalDuration)}
             </div>
-            <div className="text-sm text-green-600 font-medium">Süre</div>
+            <div className="text-xs sm:text-sm text-green-600 font-medium">Süre</div>
           </div>
           
-          <div className="bg-purple-50 rounded-lg p-3 text-center border border-purple-200">
-            <div className="text-2xl font-bold text-purple-700">
+          <div className="bg-purple-50 rounded-lg p-2.5 sm:p-3 text-center border border-purple-200">
+            <div className="text-lg sm:text-2xl font-bold text-purple-700 truncate">
               ₺{(() => {
                 if (!route.totalPayments) return '0.00';
                 const payment = typeof route.totalPayments === 'string' ? parseFloat(route.totalPayments) : route.totalPayments;
                 return isNaN(payment) ? '0.00' : payment.toFixed(2);
               })()}
             </div>
-            <div className="text-sm text-purple-600 font-medium">Tahsilat</div>
+            <div className="text-xs sm:text-sm text-purple-600 font-medium">Tahsilat</div>
           </div>
         </div>
 

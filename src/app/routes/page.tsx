@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { RouteWithStops } from '@/lib/types';
 import { RouteCard } from '@/components/routes/RouteCard';
+import { RouteCardSkeleton } from '@/components/ui/SkeletonLoader';
 
 export default function RoutesPage() {
   const [routes, setRoutes] = useState<RouteWithStops[]>([]);
@@ -94,7 +95,7 @@ export default function RoutesPage() {
           ].map((tab) => (
             <button
               key={tab.key}
-              onClick={() => setFilter(tab.key as any)}
+              onClick={() => setFilter(tab.key as 'all' | 'DRAFT' | 'ACTIVE' | 'COMPLETED')}
               className={`py-2 px-1 border-b-2 font-medium text-sm ${
                 filter === tab.key
                   ? 'border-blue-500 text-blue-600'
@@ -108,8 +109,10 @@ export default function RoutesPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center items-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <RouteCardSkeleton key={i} />
+          ))}
         </div>
       ) : (
         <>

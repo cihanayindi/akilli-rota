@@ -1,0 +1,115 @@
+{
+  "name": "Akıllı Rota - Smart Route Optimization",
+  "short_name": "Akıllı Rota",
+  "description": "B2B furniture material sales route optimization for Ankara Siteler region",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "tr",
+  "categories": ["business", "productivity", "navigation"],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.svg",
+      "sizes": "72x72",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-96x96.svg",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-128x128.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-144x144.svg",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-152x152.svg",
+      "sizes": "152x152",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-192x192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-384x384.svg",
+      "sizes": "384x384",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-512x512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Yeni Rota",
+      "short_name": "Yeni Rota",
+      "description": "Yeni bir rota oluştur",
+      "url": "/routes/new",
+      "icons": [
+        {
+          "src": "/icons/shortcut-new-route.svg",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Rotalar",
+      "short_name": "Rotalar",
+      "description": "Tüm rotaları görüntüle",
+      "url": "/routes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-routes.svg",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Müşteriler",
+      "short_name": "Müşteriler",
+      "description": "Müşteri listesini görüntüle",
+      "url": "/customers",
+      "icons": [
+        {
+          "src": "/icons/shortcut-customers.svg",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/screenshots/mobile-1.png",
+      "sizes": "375x812",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ]
+}

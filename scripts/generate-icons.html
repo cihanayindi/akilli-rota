@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PWA Icon Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { border: 1px solid #ddd; margin: 10px; }
+        .generated { margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator for Akıllı Rota</h1>
+    <p>This will generate placeholder icons. You can replace them with custom designs later.</p>
+    
+    <div id="icons"></div>
+    
+    <script>
+        const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const iconsContainer = document.getElementById('icons');
+        
+        iconSizes.forEach(size => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#2563eb');
+            gradient.addColorStop(1, '#3b82f6');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add route icon
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.08;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            const margin = size * 0.2;
+            const iconSize = size - (margin * 2);
+            
+            // Draw route path
+            ctx.beginPath();
+            ctx.moveTo(margin, margin + iconSize * 0.3);
+            ctx.lineTo(margin + iconSize * 0.3, margin);
+            ctx.lineTo(margin + iconSize * 0.7, margin + iconSize * 0.4);
+            ctx.lineTo(margin + iconSize, margin + iconSize * 0.2);
+            ctx.stroke();
+            
+            // Draw location pins
+            ctx.fillStyle = 'white';
+            const pinSize = size * 0.1;
+            
+            // Start pin
+            ctx.beginPath();
+            ctx.arc(margin, margin + iconSize * 0.3, pinSize, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // End pin
+            ctx.beginPath();
+            ctx.arc(margin + iconSize, margin + iconSize * 0.2, pinSize, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Convert to downloadable link
+            const link = document.createElement('a');
+            link.download = `icon-${size}x${size}.png`;
+            link.href = canvas.toDataURL();
+            link.textContent = `Download ${size}x${size} icon`;
+            link.style.display = 'block';
+            link.style.margin = '5px 0';
+            
+            const div = document.createElement('div');
+            div.appendChild(canvas);
+            div.appendChild(link);
+            
+            iconsContainer.appendChild(div);
+        });
+    </script>
+</body>
+</html>

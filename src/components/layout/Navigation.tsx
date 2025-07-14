@@ -88,7 +88,7 @@ export function Navigation() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 touch-manipulation"
             >
               <svg
                 className={cn('h-6 w-6', isMenuOpen ? 'hidden' : 'block')}
@@ -120,16 +120,59 @@ export function Navigation() {
               href={item.href}
               onClick={() => setIsMenuOpen(false)}
               className={cn(
-                'flex items-center px-3 py-2 rounded-md text-base font-medium transition-colors',
+                'flex items-center px-3 py-3 rounded-md text-base font-medium transition-colors touch-manipulation',
                 isActivePath(item.href)
                   ? 'bg-blue-100 text-blue-700'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 active:bg-gray-100'
               )}
             >
               {item.icon}
               <span className="ml-2">{item.label}</span>
             </Link>
           ))}
+        </div>
+      </div>
+
+      {/* Bottom Navigation for Mobile */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-1 md:hidden z-30 safe-area-bottom">
+        <div className="flex justify-around">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'flex flex-col items-center py-2 px-1 rounded-lg transition-colors touch-manipulation min-w-0 flex-1',
+                isActivePath(item.href)
+                  ? 'text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700 active:text-blue-500'
+              )}
+            >
+              <span className="mb-1">
+                {item.icon}
+              </span>
+              <span className="text-xs font-medium truncate w-full text-center">
+                {item.label}
+              </span>
+            </Link>
+          ))}
+          <Link
+            href="/routes/new"
+            className={cn(
+              'flex flex-col items-center py-2 px-1 rounded-lg transition-colors touch-manipulation min-w-0 flex-1',
+              isActivePath('/routes/new')
+                ? 'text-blue-600'
+                : 'text-gray-500 hover:text-gray-700 active:text-blue-500'
+            )}
+          >
+            <span className="mb-1">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+            <span className="text-xs font-medium truncate w-full text-center">
+              Yeni
+            </span>
+          </Link>
         </div>
       </div>
     </nav>

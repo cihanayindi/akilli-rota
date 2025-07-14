@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#gradient)" rx="51.2"/>
+  
+  <!-- Route path -->
+  <g stroke="white" stroke-width="40.96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102.4 256 L204.8 102.4 L307.2 307.2 L409.6 153.6"/>
+  </g>
+  
+  <!-- Location pins -->
+  <circle cx="102.4" cy="256" r="40.96" fill="white"/>
+  <circle cx="409.6" cy="153.6" r="40.96" fill="white"/>
+  
+  <!-- Text for larger icons -->
+  
+  <text x="256" y="435.2" text-anchor="middle" fill="white" 
+        font-family="Arial, sans-serif" font-size="61.44" font-weight="bold">
+    ROTA
+  </text>
+</svg>
