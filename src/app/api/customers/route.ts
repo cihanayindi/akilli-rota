@@ -13,8 +13,8 @@ export async function GET(request: NextRequest) {
     
     const where = search ? {
       OR: [
-        { companyName: { contains: search, mode: 'insensitive' } },
-        { contactPerson: { contains: search, mode: 'insensitive' } },
+        { companyName: { contains: search, mode: 'insensitive' as const } },
+        { contactPerson: { contains: search, mode: 'insensitive' as const } },
         { phone: { contains: search } }
       ]
     } : {};
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: 'Validation failed', details: error.errors },
+        { error: 'Validation failed', details: error.issues },
         { status: 400 }
       );
     }

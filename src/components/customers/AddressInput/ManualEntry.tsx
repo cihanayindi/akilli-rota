@@ -6,6 +6,13 @@ import { debounce } from '@/lib/utils';
 import { useGoogleMaps } from '@/lib/hooks/useGoogleMaps';
 import { GoogleMapsClient } from '@/lib/services/google-maps-client';
 
+interface AddressSuggestion {
+  text: string;
+  placeId: string;
+  district?: string;
+  neighborhood?: string;
+}
+
 interface ManualEntryProps {
   initialAddress?: {
     text: string;
@@ -19,7 +26,7 @@ interface ManualEntryProps {
 
 export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProps) {
   const [address, setAddress] = useState(initialAddress?.text || '');
-  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const { isLoaded: mapsLoaded } = useGoogleMaps();
@@ -40,20 +47,59 @@ export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProp
     }
   };
 
-  // Mock address suggestions - in production, use Google Places Autocomplete API
-  const getAddressSuggestions = async (input: string): Promise<string[]> => {
-    if (input.length < 3) return [];
+  // Get address suggestions using Google Places Autocomplete API
+  const getAddressSuggestions = async (input: string): Promise<AddressSuggestion[]> => {
+    if (input.length < 3 || !mapsLoaded) return [];
     
-    // Mock suggestions for Ankara addresses
-    const mockSuggestions = [
-      `${input} Mahallesi, Çankaya, Ankara`,
-      `${input} Sokağı, Kızılay, Ankara`,
-      `${input} Caddesi, Ulus, Ankara`,
-      `${input} Bulvarı, Bahçelievler, Ankara`,
-      `${input} Sitesi, Çayyolu, Ankara`
-    ];
-    
-    return mockSuggestions.slice(0, 5);
+    try {
+      const predictions = await GoogleMapsClient.getPlacePredictions(input);
+      
+      // Process predictions to extract Turkish address components
+      const suggestions: AddressSuggestion[] = [];
+      
+      for (const prediction of predictions.slice(0, 5)) {
+        try {
+          // Get detailed place information
+          const placeDetails = await GoogleMapsClient.getPlaceDetails(prediction.place_id);
+          
+          // Format the address in Turkish style
+          const formattedAddress = GoogleMapsClient.formatTurkishAddress(placeDetails);
+          
+          // Extract district and neighborhood info
+          const components = placeDetails.address_components || [];
+          let district = '';
+          let neighborhood = '';
+          
+          for (const component of components) {
+            const types = component.types;
+            
+            if (types.includes('sublocality_level_1') || types.includes('sublocality')) {
+              neighborhood = component.long_name;
+            } else if (types.includes('sublocality_level_2') || types.includes('administrative_area_level_2')) {
+              district = component.long_name;
+            }
+          }
+          
+          suggestions.push({
+            text: formattedAddress,
+            placeId: prediction.place_id,
+            district,
+            neighborhood
+          });
+        } catch (detailError) {
+          // Fallback to prediction description if details fail
+          suggestions.push({
+            text: prediction.description,
+            placeId: prediction.place_id
+          });
+        }
+      }
+      
+      return suggestions;
+    } catch (error) {
+      console.error('Error getting address suggestions:', error);
+      return [];
+    }
   };
 
   const debouncedGetSuggestions = debounce(async (input: string) => {
@@ -80,18 +126,53 @@ export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProp
     debouncedGetSuggestions(value);
   };
 
-  const handleSuggestionClick = async (suggestion: string) => {
-    setAddress(suggestion);
+  const handleSuggestionClick = async (suggestion: AddressSuggestion) => {
+    setAddress(suggestion.text);
     setSuggestions([]);
     setShowSuggestions(false);
+    setLoading(true);
     
-    // Geocode the selected address
-    const coordinates = await geocodeAddress(suggestion);
-    if (coordinates) {
-      onAddressChange({
-        text: suggestion,
-        coordinates
-      });
+    try {
+      // Get place details and coordinates
+      const placeDetails = await GoogleMapsClient.getPlaceDetails(suggestion.placeId);
+      
+      if (placeDetails.geometry?.location) {
+        const coordinates = {
+          lat: placeDetails.geometry.location.lat(),
+          lng: placeDetails.geometry.location.lng()
+        };
+
+        // Verify district information with reverse geocoding
+        try {
+          const reverseGeocodedInfo = await GoogleMapsClient.reverseGeocodeDetailed(coordinates);
+          
+          // Use the verified district information or fallback to suggestion
+          const finalAddress = reverseGeocodedInfo.formattedAddress || suggestion.text;
+          
+          onAddressChange({
+            text: finalAddress,
+            coordinates
+          });
+        } catch (reverseError) {
+          // Fallback to original address if reverse geocoding fails
+          onAddressChange({
+            text: suggestion.text,
+            coordinates
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error getting place details:', error);
+      // Fallback to geocoding the address text
+      const coordinates = await geocodeAddress(suggestion.text);
+      if (coordinates) {
+        onAddressChange({
+          text: suggestion.text,
+          coordinates
+        });
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -139,7 +220,7 @@ export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProp
             onFocus={() => address.length >= 3 && setShowSuggestions(true)}
             onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Örn: Atatürk Bulvarı No:123, Çankaya, Ankara"
+            placeholder="Örn: Atatürk Bulvarı No: 123, Çankaya, Ankara"
           />
           
           {loading && (
@@ -156,14 +237,28 @@ export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProp
                   key={index}
                   type="button"
                   onClick={() => handleSuggestionClick(suggestion)}
-                  className="w-full px-4 py-2 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none"
+                  className="w-full px-4 py-3 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none border-b border-gray-100 last:border-b-0"
                 >
-                  <div className="flex items-center">
-                    <svg className="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="flex items-start">
+                    <svg className="w-4 h-4 text-gray-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                    <span className="text-sm">{suggestion}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-medium text-gray-900 truncate">
+                        {suggestion.text}
+                      </div>
+                      {(suggestion.district || suggestion.neighborhood) && (
+                        <div className="text-xs text-gray-500 mt-1">
+                          {suggestion.neighborhood && suggestion.district !== suggestion.neighborhood && (
+                            <span>{suggestion.neighborhood} • </span>
+                          )}
+                          {suggestion.district && (
+                            <span>{suggestion.district}</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </button>
               ))}
@@ -184,8 +279,8 @@ export function ManualEntry({ initialAddress, onAddressChange }: ManualEntryProp
       </div>
 
       <div className="text-xs text-gray-500">
-        <strong>İpucu:</strong> Adres yazarken otomatik öneriler göreceksiniz. 
-        Daha doğru sonuçlar için mahalle, sokak ve şehir bilgilerini ekleyin.
+        <strong>İpucu:</strong> Adres yazarken Google Maps&apos;ten otomatik öneriler göreceksiniz. 
+        Sistem doğru ilçe bilgilerini doğrulamak için reverse geocoding kullanır.
       </div>
     </div>
   );

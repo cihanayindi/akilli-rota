@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+// import Link from 'next/link';
 import { CustomerListItem } from '@/lib/types';
 import { CustomerCard } from './CustomerCard';
 

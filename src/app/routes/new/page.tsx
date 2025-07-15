@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CustomerListItem } from '@/lib/types';
 import { RouteBuilder } from '@/components/routes/RouteBuilder';
 
-export default function NewRoutePage() {
+function NewRouteContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselectedCustomerId = searchParams.get('customer');
@@ -107,5 +107,13 @@ export default function NewRoutePage() {
         />
       )}
     </div>
+  );
+}
+
+export default function NewRoutePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <NewRouteContent />
+    </Suspense>
   );
 }
