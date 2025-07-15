@@ -272,7 +272,7 @@ export default function RouteSummaryPage() {
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {stop.paymentCollected && stop.paymentCollected > 0 ? (
+                    {stop.paymentCollected && Number(stop.paymentCollected) > 0 ? (
                       <span className="text-green-600 font-medium">₺{formatPayment(stop.paymentCollected)}</span>
                     ) : (
                       <span className="text-gray-400">-</span>

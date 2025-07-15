@@ -405,7 +405,7 @@ export default function RouteNavigationPage() {
                       </div>
                       <div>
                         <div className="font-medium text-gray-900">{stop.customer.companyName}</div>
-                        {stop.paymentCollected && stop.paymentCollected > 0 && (
+                        {stop.paymentCollected && Number(stop.paymentCollected) > 0 && (
                           <div className="text-xs text-green-600">₺{formatPayment(stop.paymentCollected)}</div>
                         )}
                       </div>

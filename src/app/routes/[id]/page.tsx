@@ -385,7 +385,7 @@ export default function RouteDetailPage() {
                           📞 {stop.customer.phone}
                         </div>
                       )}
-                      {stop.paymentCollected && stop.paymentCollected > 0 && (
+                      {stop.paymentCollected && Number(stop.paymentCollected) > 0 && (
                         <div className="text-xs text-green-600 font-medium mt-1">
                           Tahsilat: ₺{formatPayment(stop.paymentCollected)}
                         </div>

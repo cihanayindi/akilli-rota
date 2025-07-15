@@ -22,6 +22,13 @@ export function StopActions({ stop, onUpdate, updating }: StopActionsProps) {
   const [paymentAmount, setPaymentAmount] = useState<string>('');
   const [notes, setNotes] = useState<string>(stop.notes || '');
 
+  // Safe payment formatting function
+  const formatPayment = (payment?: number | null) => {
+    if (!payment || payment === 0) return '0.00';
+    const paymentNumber = typeof payment === 'string' ? parseFloat(payment as string) : payment;
+    return isNaN(paymentNumber) ? '0.00' : paymentNumber.toFixed(2);
+  };
+
   const handleCompleteStop = () => {
     if (showPaymentForm) {
       // Submit with payment
@@ -69,9 +76,9 @@ export function StopActions({ stop, onUpdate, updating }: StopActionsProps) {
             </svg>
           </div>
           <h3 className="text-lg font-semibold text-green-800 mb-2">Durak Tamamlandı!</h3>
-          {stop.paymentCollected && stop.paymentCollected > 0 && (
+          {stop.paymentCollected && Number(stop.paymentCollected) > 0 && (
             <div className="text-green-600 font-medium mb-2">
-              Tahsilat: ₺{stop.paymentCollected.toFixed(2)}
+              Tahsilat: ₺{formatPayment(stop.paymentCollected)}
             </div>
           )}
           <button

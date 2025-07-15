@@ -152,9 +152,9 @@ export function RouteNavigationMap({ route, currentStopIndex }: RouteNavigationM
                   isCurrent ? 'Mevcut Durak' : 'Bekliyor'}
               </span>
             </div>
-            ${stop.paymentCollected && stop.paymentCollected > 0 ? 
+            ${stop.paymentCollected && Number(stop.paymentCollected) > 0 ? 
               `<div class="text-sm text-green-600 font-medium mt-1">Tahsilat: ₺${(() => {
-                const payment = typeof stop.paymentCollected === 'string' ? parseFloat(stop.paymentCollected) : stop.paymentCollected;
+                const payment = typeof stop.paymentCollected === 'string' ? parseFloat(stop.paymentCollected) : Number(stop.paymentCollected);
                 return isNaN(payment) ? '0.00' : payment.toFixed(2);
               })()}</div>` : ''
             }
