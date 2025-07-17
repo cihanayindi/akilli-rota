@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navigation } from "@/components/layout/Navigation";
 import { PWAInstaller } from "@/components/PWAInstaller";
 import { ToastProvider } from "@/components/ui/Toast";
+import SessionProvider from "@/components/providers/SessionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,13 +52,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 light-mode-forced`}
       >
-        <ToastProvider>
-          <Navigation />
-          <main className="min-h-screen bg-gray-50 pb-16 md:pb-0">
-            {children}
-          </main>
-          <PWAInstaller />
-        </ToastProvider>
+        <SessionProvider>
+          <ToastProvider>
+            <Navigation />
+            <main className="min-h-screen bg-gray-50 pb-16 md:pb-0">
+              {children}
+            </main>
+            <PWAInstaller />
+          </ToastProvider>
+        </SessionProvider>
       </body>
     </html>
   );

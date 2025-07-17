@@ -3,11 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useSession, signOut } from 'next-auth/react';
 import { cn } from '@/lib/utils';
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { data: session, status } = useSession();
 
   const navItems = [
     {
@@ -46,6 +48,15 @@ export function Navigation() {
     return pathname.startsWith(href);
   };
 
+  const handleSignOut = async () => {
+    await signOut({ callbackUrl: '/auth/login' });
+  };
+
+  // Don't show navigation on auth pages
+  if (pathname.startsWith('/auth/')) {
+    return null;
+  }
+
   return (
     <nav className="bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,6 +93,26 @@ export function Navigation() {
                 <span className="ml-2">{item.label}</span>
               </Link>
             ))}
+            
+            {/* User Menu */}
+            {session ? (
+              <div className="flex items-center space-x-4">
+                <div className="text-sm text-gray-600">
+                  {session.user.businessName || session.user.email}
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  className="flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+                >
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 0v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Çıkış
+                </button>
+              </div>
+            ) : status === 'loading' ? (
+              <div className="text-sm text-gray-500">Loading...</div>
+            ) : null}
           </div>
 
           {/* Mobile menu button */}
