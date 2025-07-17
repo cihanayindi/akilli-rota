@@ -15,7 +15,8 @@
       "Bash(npm run dev:*)",
       "Bash(npm run lint)",
       "Bash(npm test:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(git add:*)"
     ],
     "deny": []
   }
