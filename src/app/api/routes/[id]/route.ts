@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { RouteUpdateSchema } from '@/lib/validations/route';
 import { ZodError } from 'zod';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 
 type Params = {
   params: Promise<{ id: string }>;
@@ -9,10 +11,18 @@ type Params = {
 
 export async function GET(request: NextRequest, { params }: Params) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { id } = await params;
     
     const route = await prisma.route.findUnique({
-      where: { id },
+      where: { 
+        id,
+        userId: session.user.id
+      },
       include: {
         stops: {
           include: {
@@ -42,12 +52,20 @@ export async function GET(request: NextRequest, { params }: Params) {
 
 export async function PUT(request: NextRequest, { params }: Params) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { id } = await params;
     const body = await request.json();
     const validatedData = RouteUpdateSchema.parse(body);
 
     const route = await prisma.route.update({
-      where: { id },
+      where: { 
+        id,
+        userId: session.user.id
+      },
       data: {
         name: validatedData.name,
         status: validatedData.status,
@@ -85,10 +103,18 @@ export async function PUT(request: NextRequest, { params }: Params) {
 
 export async function DELETE(request: NextRequest, { params }: Params) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { id } = await params;
 
     await prisma.route.delete({
-      where: { id }
+      where: { 
+        id,
+        userId: session.user.id
+      }
     });
 
     return NextResponse.json({ message: 'Route deleted successfully' });

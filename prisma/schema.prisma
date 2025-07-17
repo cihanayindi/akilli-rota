@@ -12,6 +12,7 @@ datasource db {
 
 model Customer {
   id             String   @id @default(cuid())
+  userId         String   @map("user_id")
   companyName    String   @map("company_name")
   contactPerson  String?  @map("contact_person")
   phone          String?
@@ -22,6 +23,7 @@ model Customer {
   updatedAt      DateTime @updatedAt @map("updated_at")
   
   // Relations
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   routeStops     RouteStop[]
   
   @@map("customers")
@@ -29,6 +31,7 @@ model Customer {
 
 model Route {
   id            String      @id @default(cuid())
+  userId        String      @map("user_id")
   name          String?
   startLocation Json?       @map("start_location") // Can be coordinates or customer_id
   status        RouteStatus @default(DRAFT)
@@ -39,6 +42,7 @@ model Route {
   completedAt   DateTime?   @map("completed_at")
   
   // Relations
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   stops         RouteStop[]
   
   @@map("routes")
@@ -68,13 +72,17 @@ enum RouteStatus {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String   @map("password_hash")
-  businessName String?  @map("business_name")
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  businessName String?    @map("business_name")
   name         String?
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  
+  // Relations
+  customers    Customer[]
+  routes       Route[]
   
   @@map("users")
 }

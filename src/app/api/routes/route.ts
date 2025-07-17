@@ -2,16 +2,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { RouteSchema } from '@/lib/validations/route';
 import { ZodError } from 'zod';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 
 export async function GET(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '20');
     const skip = (page - 1) * limit;
     
-    const where = status ? { status: status as 'DRAFT' | 'ACTIVE' | 'COMPLETED' } : {};
+    const where = {
+      userId: session.user.id,
+      ...(status ? { status: status as 'DRAFT' | 'ACTIVE' | 'COMPLETED' } : {})
+    };
     
     // Use parallel queries for better performance
     const [routes, totalCount] = await Promise.all([
@@ -60,11 +70,17 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const body = await request.json();
     const validatedData = RouteSchema.parse(body);
 
     const route = await prisma.route.create({
       data: {
+        userId: session.user.id,
         name: validatedData.name,
         startLocation: validatedData.startLocation,
         status: 'DRAFT',

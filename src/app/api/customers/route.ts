@@ -2,22 +2,32 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { CustomerSchema } from '@/lib/validations/customer';
 import { ZodError } from 'zod';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 
 export async function GET(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '50');
     const skip = (page - 1) * limit;
     
-    const where = search ? {
-      OR: [
-        { companyName: { contains: search, mode: 'insensitive' as const } },
-        { contactPerson: { contains: search, mode: 'insensitive' as const } },
-        { phone: { contains: search } }
-      ]
-    } : {};
+    const where = {
+      userId: session.user.id,
+      ...(search ? {
+        OR: [
+          { companyName: { contains: search, mode: 'insensitive' as const } },
+          { contactPerson: { contains: search, mode: 'insensitive' as const } },
+          { phone: { contains: search } }
+        ]
+      } : {})
+    };
 
     // Use parallel queries for better performance
     const [customers, totalCount] = await Promise.all([
@@ -58,11 +68,17 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const body = await request.json();
     const validatedData = CustomerSchema.parse(body);
 
     const customer = await prisma.customer.create({
       data: {
+        userId: session.user.id,
         companyName: validatedData.companyName,
         contactPerson: validatedData.contactPerson,
         phone: validatedData.phone,
