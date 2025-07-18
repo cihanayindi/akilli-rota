@@ -14,11 +14,13 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
+    const priority = searchParams.get('priority');
+    const categoryId = searchParams.get('categoryId');
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '50');
     const skip = (page - 1) * limit;
     
-    const where = {
+    const where: any = {
       userId: session.user.id,
       ...(search ? {
         OR: [
@@ -26,7 +28,9 @@ export async function GET(request: NextRequest) {
           { contactPerson: { contains: search, mode: 'insensitive' as const } },
           { phone: { contains: search } }
         ]
-      } : {})
+      } : {}),
+      ...(priority ? { priority } : {}),
+      ...(categoryId ? { categoryId } : {})
     };
 
     // Use parallel queries for better performance
@@ -39,9 +43,24 @@ export async function GET(request: NextRequest) {
           contactPerson: true,
           phone: true,
           address: true,
-          createdAt: true
+          priority: true,
+          categoryId: true,
+          createdAt: true,
+          category: {
+            select: {
+              id: true,
+              name: true,
+              color: true
+            }
+          },
+          _count: {
+            select: { visitHistory: true }
+          }
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy: [
+          { priority: 'desc' },
+          { createdAt: 'desc' }
+        ],
         skip,
         take: limit
       }),
@@ -84,7 +103,18 @@ export async function POST(request: NextRequest) {
         phone: validatedData.phone,
         notes: validatedData.notes,
         address: validatedData.address,
-        coordinates: validatedData.address.coordinates
+        coordinates: validatedData.address.coordinates,
+        priority: validatedData.priority,
+        categoryId: validatedData.categoryId
+      },
+      include: {
+        category: {
+          select: {
+            id: true,
+            name: true,
+            color: true
+          }
+        }
       }
     });
 

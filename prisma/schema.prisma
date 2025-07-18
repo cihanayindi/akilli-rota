@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -11,40 +8,42 @@ datasource db {
 }
 
 model Customer {
-  id             String   @id @default(cuid())
-  userId         String   @map("user_id")
-  companyName    String   @map("company_name")
-  contactPerson  String?  @map("contact_person")
-  phone          String?
-  notes          String?
-  address        Json     // Flexible address structure
-  coordinates    Json?    // {lat: number, lng: number}
-  createdAt      DateTime @default(now()) @map("created_at")
-  updatedAt      DateTime @updatedAt @map("updated_at")
-  
-  // Relations
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  routeStops     RouteStop[]
-  
+  id            String            @id @default(cuid())
+  userId        String            @map("user_id")
+  companyName   String            @map("company_name")
+  contactPerson String?           @map("contact_person")
+  phone         String?
+  notes         String?
+  address       Json
+  coordinates   Json?
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+  categoryId    String?           @map("category_id")
+  priority      CustomerPriority  @default(NORMAL)
+  category      CustomerCategory? @relation(fields: [categoryId], references: [id])
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routeStops    RouteStop[]
+  visitHistory  VisitHistory[]
+
   @@map("customers")
 }
 
 model Route {
-  id            String      @id @default(cuid())
-  userId        String      @map("user_id")
+  id            String         @id @default(cuid())
+  userId        String         @map("user_id")
   name          String?
-  startLocation Json?       @map("start_location") // Can be coordinates or customer_id
-  status        RouteStatus @default(DRAFT)
-  totalDistance Decimal?    @map("total_distance") @db.Decimal(10, 2)
-  totalDuration Int?        @map("total_duration") // in minutes
-  totalPayments Decimal?    @map("total_payments") @db.Decimal(10, 2)
-  createdAt     DateTime    @default(now()) @map("created_at")
-  completedAt   DateTime?   @map("completed_at")
-  
-  // Relations
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startLocation Json?          @map("start_location")
+  status        RouteStatus    @default(DRAFT)
+  totalDistance Decimal?       @map("total_distance") @db.Decimal(10, 2)
+  totalDuration Int?           @map("total_duration")
+  totalPayments Decimal?       @map("total_payments") @db.Decimal(10, 2)
+  createdAt     DateTime       @default(now()) @map("created_at")
+  completedAt   DateTime?      @map("completed_at")
+  priority      RoutePriority  @default(NORMAL)
   stops         RouteStop[]
-  
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitHistory  VisitHistory[]
+
   @@map("routes")
 }
 
@@ -57,12 +56,57 @@ model RouteStop {
   paymentCollected Decimal?   @map("payment_collected") @db.Decimal(10, 2)
   completedAt      DateTime?  @map("completed_at")
   notes            String?
-  
-  // Relations
-  route            Route      @relation(fields: [routeId], references: [id], onDelete: Cascade)
   customer         Customer   @relation(fields: [customerId], references: [id])
-  
+  route            Route      @relation(fields: [routeId], references: [id], onDelete: Cascade)
+
   @@map("route_stops")
+}
+
+model User {
+  id           String             @id @default(cuid())
+  email        String             @unique
+  passwordHash String             @map("password_hash")
+  businessName String?            @map("business_name")
+  name         String?
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
+  categories   CustomerCategory[]
+  customers    Customer[]
+  routes       Route[]
+
+  @@map("users")
+}
+
+model CustomerCategory {
+  id          String     @id @default(cuid())
+  userId      String     @map("user_id")
+  name        String
+  description String?
+  color       String?
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customers   Customer[]
+
+  @@unique([userId, name])
+  @@map("customer_categories")
+}
+
+model VisitHistory {
+  id               String    @id @default(cuid())
+  customerId       String    @map("customer_id")
+  routeId          String?   @map("route_id")
+  visitDate        DateTime  @map("visit_date")
+  visitType        VisitType
+  paymentCollected Decimal?  @map("payment_collected") @db.Decimal(10, 2)
+  notes            String?
+  duration         Int?
+  success          Boolean   @default(true)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  customer         Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  route            Route?    @relation(fields: [routeId], references: [id])
+
+  @@map("visit_history")
 }
 
 enum RouteStatus {
@@ -71,24 +115,30 @@ enum RouteStatus {
   COMPLETED
 }
 
-model User {
-  id           String     @id @default(cuid())
-  email        String     @unique
-  passwordHash String     @map("password_hash")
-  businessName String?    @map("business_name")
-  name         String?
-  createdAt    DateTime   @default(now()) @map("created_at")
-  updatedAt    DateTime   @updatedAt @map("updated_at")
-  
-  // Relations
-  customers    Customer[]
-  routes       Route[]
-  
-  @@map("users")
-}
-
 enum StopStatus {
   PENDING
   COMPLETED
   SKIPPED
+}
+
+enum CustomerPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum RoutePriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum VisitType {
+  DELIVERY
+  COLLECTION
+  MEETING
+  MAINTENANCE
+  OTHER
 }

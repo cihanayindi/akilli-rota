@@ -6,7 +6,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CustomerSchema, CustomerInput } from '@/lib/validations/customer';
 import { AddressInput } from './AddressInput';
-import { Coordinates } from '@/lib/types';
+import { Coordinates, CustomerPriority } from '@/lib/types';
+import { PrioritySelector } from '@/components/ui/PriorityBadge';
+import { CategorySelector } from '@/components/ui/CategorySelector';
 
 interface CustomerFormProps {
   customer?: any;
@@ -18,6 +20,8 @@ interface FormData {
   contactPerson: string;
   phone: string;
   notes: string;
+  priority: CustomerPriority;
+  categoryId: string;
 }
 
 export function CustomerForm({ customer, isEdit = false }: CustomerFormProps) {
@@ -28,18 +32,22 @@ export function CustomerForm({ customer, isEdit = false }: CustomerFormProps) {
     coordinates: Coordinates;
     method: 'manual' | 'map' | 'location' | 'link';
   } | null>(customer?.address || null);
+  const [priority, setPriority] = useState<CustomerPriority>(customer?.priority || 'NORMAL');
+  const [categoryId, setCategoryId] = useState<string | undefined>(customer?.categoryId || undefined);
 
   const {
     register,
     handleSubmit,
     formState: { errors }
   } = useForm<FormData>({
-    resolver: zodResolver(CustomerSchema.omit({ address: true })),
+    resolver: zodResolver(CustomerSchema.omit({ address: true, priority: true, categoryId: true })),
     defaultValues: {
       companyName: customer?.companyName || '',
       contactPerson: customer?.contactPerson || '',
       phone: customer?.phone || '',
-      notes: customer?.notes || ''
+      notes: customer?.notes || '',
+      priority: customer?.priority || 'NORMAL',
+      categoryId: customer?.categoryId || ''
     }
   });
 
@@ -54,7 +62,9 @@ export function CustomerForm({ customer, isEdit = false }: CustomerFormProps) {
     try {
       const customerData: CustomerInput = {
         ...data,
-        address: addressData
+        address: addressData,
+        priority,
+        categoryId
       };
 
       const url = isEdit ? `/api/customers/${customer.id}` : '/api/customers';
@@ -149,6 +159,34 @@ export function CustomerForm({ customer, isEdit = false }: CustomerFormProps) {
             {errors.notes && (
               <p className="mt-1 text-sm text-red-600">{errors.notes.message}</p>
             )}
+          </div>
+        </div>
+
+        {/* Priority and Category */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Öncelik Seviyesi
+            </label>
+            <PrioritySelector
+              value={priority}
+              onChange={setPriority}
+              type="customer"
+              size="md"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Kategori
+            </label>
+            <CategorySelector
+              value={categoryId}
+              onChange={setCategoryId}
+              placeholder="Kategori seçin (isteğe bağlı)"
+              size="md"
+              allowClear={true}
+            />
           </div>
         </div>
 

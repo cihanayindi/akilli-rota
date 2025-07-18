@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { CustomerListItem } from '@/lib/types';
 import { formatPhone } from '@/lib/utils';
+import { PriorityBadge, PriorityIcon } from '@/components/ui/PriorityBadge';
+import { CategoryBadge } from '@/components/ui/CategorySelector';
 
 interface CustomerCardProps {
   customer: CustomerListItem;
@@ -16,9 +18,12 @@ export function CustomerCard({ customer, onDelete }: CustomerCardProps) {
     <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow">
       <div className="flex justify-between items-start mb-4">
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 mb-1">
-            {customer.companyName}
-          </h3>
+          <div className="flex items-center space-x-2 mb-1">
+            <h3 className="text-lg font-semibold text-gray-900">
+              {customer.companyName}
+            </h3>
+            <PriorityIcon priority={customer.priority} />
+          </div>
           {customer.contactPerson && (
             <p className="text-gray-600 text-sm">
               İletişim: {customer.contactPerson}
@@ -76,6 +81,23 @@ export function CustomerCard({ customer, onDelete }: CustomerCardProps) {
       </div>
 
       <div className="mt-4 pt-4 border-t border-gray-200">
+        <div className="flex justify-between items-center mb-3">
+          <div className="flex items-center space-x-2">
+            <PriorityBadge priority={customer.priority} size="sm" />
+            {customer.category && (
+              <CategoryBadge 
+                category={customer.category} 
+                size="sm" 
+                showCount={false}
+              />
+            )}
+          </div>
+          {customer._count?.visitHistory !== undefined && (
+            <span className="text-xs text-gray-500">
+              {customer._count.visitHistory} ziyaret
+            </span>
+          )}
+        </div>
         <div className="flex justify-between items-center text-xs text-gray-500">
           <span>Kayıt: {new Date(customer.createdAt).toLocaleDateString('tr-TR')}</span>
           <span className="capitalize bg-gray-100 px-2 py-1 rounded">

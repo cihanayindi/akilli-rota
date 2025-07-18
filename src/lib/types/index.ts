@@ -1,4 +1,15 @@
-import { Customer, Route, RouteStop, RouteStatus, StopStatus } from '@prisma/client';
+import { 
+  Customer, 
+  Route, 
+  RouteStop, 
+  RouteStatus, 
+  StopStatus, 
+  CustomerCategory, 
+  VisitHistory, 
+  CustomerPriority, 
+  RoutePriority, 
+  VisitType 
+} from '@prisma/client';
 
 // Base types
 export interface Coordinates {
@@ -17,9 +28,16 @@ export type CustomerWithStops = Customer & {
   routeStops: (RouteStop & {
     route: Route;
   })[];
+  category?: CustomerCategory;
+  visitHistory?: VisitHistory[];
 };
 
-export type CustomerListItem = Customer;
+export type CustomerListItem = Customer & {
+  category?: CustomerCategory;
+  _count?: {
+    visitHistory: number;
+  };
+};
 
 export interface CustomerCreateInput {
   companyName: string;
@@ -27,9 +45,31 @@ export interface CustomerCreateInput {
   phone?: string;
   notes?: string;
   address: Address;
+  priority?: CustomerPriority;
+  categoryId?: string;
 }
 
 export interface CustomerUpdateInput extends Partial<CustomerCreateInput> {}
+
+// Phase 7 additions
+export interface CustomerCategoryCreateInput {
+  name: string;
+  description?: string;
+  color?: string;
+}
+
+export interface CustomerCategoryUpdateInput extends Partial<CustomerCategoryCreateInput> {}
+
+export interface VisitHistoryCreateInput {
+  customerId: string;
+  routeId?: string;
+  visitDate: Date;
+  visitType: VisitType;
+  paymentCollected?: number;
+  notes?: string;
+  duration?: number;
+  success?: boolean;
+}
 
 // Route types
 export type RouteWithStops = Route & {
@@ -42,11 +82,13 @@ export interface RouteCreateInput {
   name?: string;
   customerIds: string[];
   startLocation?: Coordinates | string;
+  priority?: RoutePriority;
 }
 
 export interface RouteUpdateInput {
   name?: string;
   status?: RouteStatus;
+  priority?: RoutePriority;
   totalDistance?: number;
   totalDuration?: number;
   totalPayments?: number;
@@ -138,4 +180,33 @@ export interface RouteSummary {
 }
 
 // Enums re-export for convenience
-export { RouteStatus, StopStatus } from '@prisma/client';
+export { 
+  RouteStatus, 
+  StopStatus, 
+  CustomerPriority, 
+  RoutePriority, 
+  VisitType 
+} from '@prisma/client';
+
+// Phase 7 Priority helpers
+export const PRIORITY_LABELS = {
+  LOW: 'Düşük',
+  NORMAL: 'Normal',
+  HIGH: 'Yüksek',
+  URGENT: 'Acil'
+} as const;
+
+export const PRIORITY_COLORS = {
+  LOW: '#6B7280',
+  NORMAL: '#3B82F6',
+  HIGH: '#F59E0B',
+  URGENT: '#EF4444'
+} as const;
+
+export const VISIT_TYPE_LABELS = {
+  DELIVERY: 'Teslimat',
+  COLLECTION: 'Tahsilat',
+  MEETING: 'Toplantı',
+  MAINTENANCE: 'Bakım',
+  OTHER: 'Diğer'
+} as const;

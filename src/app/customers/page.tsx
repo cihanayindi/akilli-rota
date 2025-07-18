@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { CustomerListItem } from '@/lib/types';
+import { CustomerListItem, CustomerPriority } from '@/lib/types';
 import { CustomerList } from '@/components/customers/CustomerList';
 import { SearchFilter } from '@/components/customers/SearchFilter';
 
@@ -10,16 +10,20 @@ export default function CustomersPage() {
   const [customers, setCustomers] = useState<CustomerListItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [priority, setPriority] = useState<CustomerPriority | undefined>();
+  const [categoryId, setCategoryId] = useState<string | undefined>();
 
   useEffect(() => {
     fetchCustomers();
-  }, [searchTerm]);
+  }, [searchTerm, priority, categoryId]);
 
   const fetchCustomers = async () => {
     try {
       setLoading(true);
       const params = new URLSearchParams();
       if (searchTerm) params.append('search', searchTerm);
+      if (priority) params.append('priority', priority);
+      if (categoryId) params.append('categoryId', categoryId);
       
       const response = await fetch(`/api/customers?${params}`);
       const data = await response.json();
@@ -74,6 +78,11 @@ export default function CustomersPage() {
         <SearchFilter
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
+          priority={priority}
+          onPriorityChange={setPriority}
+          categoryId={categoryId}
+          onCategoryChange={setCategoryId}
+          showFilters={true}
         />
       </div>
 
