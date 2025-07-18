@@ -47,6 +47,15 @@ export function Navigation() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
         </svg>
       )
+    },
+    {
+      href: '/import',
+      label: 'İçe/Dışa Aktar',
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+        </svg>
+      )
     }
   ];
 
@@ -174,9 +183,10 @@ export function Navigation() {
       </div>
 
       {/* Bottom Navigation for Mobile */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-1 md:hidden z-30 safe-area-bottom">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-1 py-1 md:hidden z-30 safe-area-bottom">
         <div className="flex justify-around">
-          {navItems.map((item) => (
+          {/* Main 4 navigation items */}
+          {navItems.slice(0, 4).map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -195,24 +205,75 @@ export function Navigation() {
               </span>
             </Link>
           ))}
-          <Link
-            href="/routes/new"
-            className={cn(
-              'flex flex-col items-center py-2 px-1 rounded-lg transition-colors touch-manipulation min-w-0 flex-1',
-              isActivePath('/routes/new')
-                ? 'text-blue-600'
-                : 'text-gray-500 hover:text-gray-700 active:text-blue-500'
+          
+          {/* More menu for additional items */}
+          <div className="relative">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className={cn(
+                'flex flex-col items-center py-2 px-1 rounded-lg transition-colors touch-manipulation min-w-0 flex-1',
+                (isActivePath('/import') || isActivePath('/audit'))
+                  ? 'text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700 active:text-blue-500'
+              )}
+            >
+              <span className="mb-1">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </span>
+              <span className="text-xs font-medium truncate w-full text-center">
+                Diğer
+              </span>
+            </button>
+            
+            {/* Dropdown menu */}
+            {isMenuOpen && (
+              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg">
+                <div className="py-2">
+                  <Link
+                    href="/import"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={cn(
+                      'flex items-center px-4 py-3 text-sm hover:bg-gray-50',
+                      isActivePath('/import') ? 'text-blue-600 bg-blue-50' : 'text-gray-700'
+                    )}
+                  >
+                    <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                    </svg>
+                    İçe/Dışa Aktar
+                  </Link>
+                  <Link
+                    href="/routes/new"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={cn(
+                      'flex items-center px-4 py-3 text-sm hover:bg-gray-50',
+                      isActivePath('/routes/new') ? 'text-blue-600 bg-blue-50' : 'text-gray-700'
+                    )}
+                  >
+                    <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                    </svg>
+                    Yeni Rota Oluştur
+                  </Link>
+                  <Link
+                    href="/audit"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={cn(
+                      'flex items-center px-4 py-3 text-sm hover:bg-gray-50',
+                      isActivePath('/audit') ? 'text-blue-600 bg-blue-50' : 'text-gray-700'
+                    )}
+                  >
+                    <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    Sistem Aktiviteleri
+                  </Link>
+                </div>
+              </div>
             )}
-          >
-            <span className="mb-1">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-            </span>
-            <span className="text-xs font-medium truncate w-full text-center">
-              Yeni
-            </span>
-          </Link>
+          </div>
         </div>
       </div>
     </nav>

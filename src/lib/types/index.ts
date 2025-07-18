@@ -8,7 +8,9 @@ import {
   VisitHistory, 
   CustomerPriority, 
   RoutePriority, 
-  VisitType 
+  VisitType,
+  ImportJob,
+  AuditLog
 } from '@prisma/client';
 
 // Base types
@@ -209,4 +211,76 @@ export const VISIT_TYPE_LABELS = {
   MEETING: 'Toplantı',
   MAINTENANCE: 'Bakım',
   OTHER: 'Diğer'
+} as const;
+
+// Phase 8 additions
+export interface ImportJobWithDetails extends ImportJob {
+  user: {
+    id: string;
+    email: string;
+    businessName?: string;
+  };
+}
+
+export interface BulkImportResult {
+  success: boolean;
+  totalRows: number;
+  successRows: number;
+  errorRows: number;
+  errors: ImportError[];
+  importJobId: string;
+}
+
+export interface ImportError {
+  row: number;
+  field: string;
+  value: string;
+  message: string;
+}
+
+export interface CustomerImportData {
+  companyName: string;
+  contactPerson?: string;
+  phone?: string;
+  notes?: string;
+  address: string;
+  priority?: CustomerPriority;
+  categoryName?: string;
+}
+
+export interface ExportOptions {
+  format: 'pdf' | 'excel' | 'csv';
+  dateRange?: {
+    start: Date;
+    end: Date;
+  };
+  includeCategories?: boolean;
+  includePriorities?: boolean;
+  includeVisitHistory?: boolean;
+}
+
+export interface AuditLogEntry extends AuditLog {
+  user: {
+    id: string;
+    email: string;
+    businessName?: string;
+  };
+}
+
+// Import status labels
+export const IMPORT_STATUS_LABELS = {
+  PENDING: 'Bekliyor',
+  PROCESSING: 'İşleniyor',
+  COMPLETED: 'Tamamlandı',
+  FAILED: 'Başarısız',
+  CANCELLED: 'İptal Edildi'
+} as const;
+
+// Import status colors
+export const IMPORT_STATUS_COLORS = {
+  PENDING: '#6B7280',
+  PROCESSING: '#3B82F6',
+  COMPLETED: '#10B981',
+  FAILED: '#EF4444',
+  CANCELLED: '#6B7280'
 } as const;

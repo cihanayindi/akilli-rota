@@ -1,0 +1,5 @@
+company_name,contact_person,phone,address,priority,category
+"ABC Mobilya Ltd.","Ahmet Yılmaz","0555 123 4567","Ankara Siteler Mah. 1. Cadde No:15","high","Büyük Müşteri"
+"Ev Dekorasyon A.Ş.","Fatma Kaya","0532 987 6543","Keçiören Merkez Mah. Atatürk Blv. No:45","normal","Dekorasyon"
+"Modern Yatak Odası","Mehmet Özkan","0505 456 7890","Yenimahalle İlkbahar Sok. No:8","low","Yatak Odası"
+"Ofis Mobilyaları Ltd.","Ayşe Demir","0544 321 9876","Çankaya İş Merkezi Kat:3 No:12","urgent","Ofis Mobilyası"
