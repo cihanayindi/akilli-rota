@@ -1,297 +1,258 @@
+---
+
 # 🚛 Akıllı Rota - Smart Route Optimization System
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Coming%20Soon-blue?style=for-the-badge)](https://akilli-rota.vercel.app)
-[![AI Built](https://img.shields.io/badge/Built%20with-AI%20(Claude%20Code)-purple?style=for-the-badge)](https://claude.ai/code)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Online-brightgreen?style=for-the-badge)](https://akillirota.vercel.app)
+[![Built with AI](https://img.shields.io/badge/Built%20with-Claude%20AI-purple?style=for-the-badge)](https://claude.ai/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-> **🤖 AI Development Experiment**: This entire project was built using AI-assisted development with Claude Code, showcasing the future of software development through human-AI collaboration.
-
-## 🌟 Project Overview
-
-**Akıllı Rota** is a modern, full-stack web application designed for B2B furniture delivery route optimization in the Ankara Siteler region. The system helps businesses optimize their delivery routes, manage customers, and track route progress in real-time.
-
-### 🎯 Key Features
-
-- **🗺️ Smart Route Optimization** - Google Maps integration with advanced route planning
-- **👥 Customer Management** - Complete CRUD operations with location-based services
-- **📱 Progressive Web App** - Offline-capable mobile experience
-- **🧭 Real-time Navigation** - Turn-by-turn navigation with progress tracking
-- **📊 Route Analytics** - Distance, duration, and completion metrics
-- **🎨 Modern UI/UX** - Responsive design with smooth animations
-- **🌐 Multilingual** - Turkish interface with English documentation
-
-### 🚀 Live Demo
-
-[**View Live Application**](https://akilli-rota.vercel.app) _(Coming Soon)_
+> **🤖 AI-Powered Development**  
+> This project is the result of a human-AI collaboration that blends human creativity with Claude's technical capabilities. Every step of development—from planning to deployment—has been meticulously documented.
 
 ---
 
-## 🤖 AI-First Development Methodology
+## 🌟 Overview
 
-### Revolutionary Development Approach
+**Akıllı Rota** (Smart Route) is a full-stack, AI-assisted web application tailored for B2B furniture material suppliers in Ankara’s Siteler region. It streamlines delivery operations with intelligent route optimization, customer management, and mobile accessibility.
 
-This project represents a groundbreaking experiment in **AI-assisted full-stack development**. Every aspect of the application - from initial concept to final deployment - was created through collaboration with **Claude Code**, Anthropic's AI development assistant.
+---
 
-### What Was AI-Generated
+## 🎯 Key Features
 
-- ✅ **Database Architecture** - Complete Prisma schema design
-- ✅ **API Development** - RESTful endpoints with validation
-- ✅ **Frontend Components** - React components and layouts
-- ✅ **UI/UX Design** - Modern interface with Tailwind CSS
-- ✅ **Business Logic** - Route optimization algorithms
-- ✅ **PWA Implementation** - Service workers and offline functionality
-- ✅ **Mobile Optimization** - Responsive design and touch interactions
-- ✅ **Performance Optimization** - Loading states and animations
+- 🔐 **Secure Authentication** — Role-based login for businesses with NextAuth.js
+- 🗺️ **Smart Route Planning** — Live traffic-aware multi-stop routing with Google Maps API
+- 📥 **Bulk Customer Import** — Upload customer lists via CSV in seconds
+- 👥 **Customer Prioritization** — Define categories with color-coded urgency levels (Low → Urgent)
+- 📋 **Visit History Timeline** — Visualize delivery and payment history per customer
+- 📱 **Installable PWA** — Mobile-first app that works offline and installs like a native app
+- 📊 **Route Analytics** — Visual reports on distance, duration, and collection performance
+- 🎨 **Modern UI/UX** — Fully responsive layout with elegant animations and toast feedback
+- 🌐 **Multilingual** — Turkish interface + English technical documentation
 
-### Learning Outcomes
+---
 
-- **AI can handle complex, multi-layered applications** from concept to completion
-- **Human-AI collaboration** accelerates development while maintaining quality
-- **Iterative refinement** with AI produces production-ready code
-- **AI excels at integrating multiple technologies** and following best practices
+## 🤖 AI-First Development Approach
+
+This project adopted an **AI-First** workflow:
+
+| Phase                        | Human Input | AI (Claude) Output                      |
+|-----------------------------|-------------|-----------------------------------------|
+| Product Planning            | ✅           | ✅ PRD & feature design                  |
+| Database Architecture       | ✅           | ✅ Prisma schema & relationships         |
+| Backend/API Development     | 🧠           | ✅ REST endpoints & validation           |
+| Frontend Components         | 🧠           | ✅ React + Tailwind UI                   |
+| Authentication              | ✅           | ✅ NextAuth.js session management        |
+| Route Optimization Logic    | 🧠           | ✅ Waypoint & traffic-aware routing      |
+| PWA Implementation          | 🧠           | ✅ Service workers, offline support      |
+
+> 🤝 This methodology proved that AI can effectively co-develop complex, multi-layered systems from scratch.
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- **Next.js 15** - React framework with App Router
-- **React 19** - Latest React with concurrent features
-- **TypeScript** - Type-safe development
-- **Tailwind CSS** - Utility-first styling
-- **PWA** - Service workers for offline functionality
-
-### Backend
-- **Next.js API Routes** - Serverless functions
-- **Prisma ORM** - Database toolkit
-- **PostgreSQL** - Production database
-- **Railway** - Database hosting
-
-### Integrations
-- **Google Maps API** - Maps, geocoding, and route optimization
-- **Google Places API** - Address autocomplete and validation
+| Area           | Technology |
+|----------------|------------|
+| **Frontend**   | Next.js 15, React 19, TypeScript |
+| **Styling**    | Tailwind CSS |
+| **Backend**    | Next.js API Routes, Prisma ORM |
+| **Database**   | PostgreSQL (Railway or local) |
+| **Auth**       | NextAuth.js, bcrypt.js |
+| **Maps**       | Google Maps & Places API |
+| **Deployment** | Vercel (preferred), Docker optional |
+| **PWA**        | Service workers, manifest, install prompt |
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Getting Started
 
-### Prerequisites
+### 🔧 Prerequisites
 
-- Node.js 18+ 
-- npm or yarn
-- PostgreSQL database (Railway recommended)
-- Google Maps API key
+- Node.js 18+
+- PostgreSQL instance
+- Google Maps API Key
+- [Vercel CLI (optional)](https://vercel.com/cli)
 
-### 1. Clone Repository
+### 🧩 Installation
 
 ```bash
-git clone https://github.com/yourusername/akilli-rota.git
+git clone https://github.com/cihanayindi/akilli-rota
 cd akilli-rota
 npm install
 ```
 
-### 2. Environment Setup
+### 🔑 Environment Configuration
 
-Create `.env.local` file:
+Create `.env.local`:
 
 ```env
-# Database
-DATABASE_URL="postgresql://username:password@host:port/database"
-
-# Google Maps
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="your_google_maps_api_key"
-
-# App Configuration
+DATABASE_URL="postgresql://user:pass@host:port/dbname"
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="your_maps_key"
+NEXTAUTH_SECRET="your_secure_secret"
+NEXTAUTH_URL="http://localhost:3000"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
-### 3. Database Setup
+### 🗃️ Initialize Database
 
 ```bash
-# Generate Prisma client
 npx prisma generate
-
-# Run migrations
 npx prisma db push
-
-# Optional: Seed database
-npx prisma db seed
 ```
 
-### 4. Start Development
+### 🚀 Start Development Server
 
 ```bash
 npm run dev
-# Open http://localhost:3000
 ```
 
 ---
 
-## 📱 Features Deep Dive
-
-### 🗺️ Route Optimization
-- **Google Maps Integration** - Real-time route calculation
-- **Multi-stop Optimization** - Efficient route planning for up to 12 stops
-- **Distance & Duration Tracking** - Accurate metrics for planning
-- **Visual Route Display** - Interactive map with waypoints
-
-### 👥 Customer Management
-- **CRUD Operations** - Complete customer lifecycle management
-- **Address Geocoding** - Automatic location detection
-- **Search & Filter** - Quick customer lookup
-- **Contact Information** - Phone, email, and notes
-
-### 📱 Mobile Experience
-- **Progressive Web App** - Install on any device
-- **Offline Functionality** - Works without internet
-- **Touch Optimized** - Mobile-first design
-- **Bottom Navigation** - Native app feel
-
-### 🎨 UI/UX Features
-- **Loading Animations** - Smooth micro-interactions
-- **Toast Notifications** - User feedback system
-- **Responsive Design** - Works on all screen sizes
-- **Dark Mode Override** - Consistent light theme
-
----
-
-## 🗂️ Project Structure
+## 📁 Project Structure
 
 ```
 akilli-rota/
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── api/               # API routes
-│   │   ├── customers/         # Customer management
-│   │   ├── routes/            # Route management
-│   │   └── globals.css        # Global styles
-│   ├── components/            # React components
-│   │   ├── ui/               # Reusable UI components
-│   │   ├── layout/           # Layout components
-│   │   ├── customers/        # Customer components
-│   │   └── routes/           # Route components
-│   ├── lib/                  # Utilities and configurations
-│   │   ├── hooks/           # Custom React hooks
-│   │   ├── services/        # Business logic
-│   │   ├── types/           # TypeScript definitions
-│   │   └── utils/           # Helper functions
-│   └── prisma/              # Database schema
-├── public/                   # Static assets
-│   ├── icons/               # PWA icons
-│   ├── manifest.json        # PWA manifest
-│   └── sw.js               # Service worker
-└── docs/                    # Documentation
+├── app/                # Next.js App Router
+│   ├── api/            # API routes
+│   ├── customers/      # Customer pages
+│   ├── routes/         # Route views
+├── components/         # UI components
+├── lib/                # Hooks, services, utils
+├── prisma/             # Prisma schema
+├── public/             # PWA icons, manifest
+└── docs/               # Project documentation
 ```
+
+---
+
+## 📝 Documentation
+
+| Document                    | Purpose |
+|----------------------------|---------|
+| **PRD**                    | Business goals, feature scope |
+| **Development Plan**       | Architecture, APIs, schema |
+| **AI Collaboration Log**   | Summary of human-AI sessions |
+| **Authentication Strategy**| Session flow, JWT, encryption |
+| **Deployment Guide**       | Steps for Vercel or Docker |
+| **UI Testing Guide**       | Components & behavioral tests |
+
+> 📚 Documentation folder: `docs/`
+
+---
+
+## 📱 Feature Deep Dive
+
+### 🧭 Route Optimization
+- Live map & real-time traffic
+- Multi-stop route builder
+- Interactive visual tracking
+
+### 🧑‍💼 Customer Management
+- Import via CSV
+- Searchable, filterable list
+- Notes, tags, geocoding support
+
+### 🧾 Visit History
+- Timeline of past visits
+- Payment tracking
+- Delivery status logs
+
+### 📲 Mobile PWA
+- Offline mode
+- Installable via browser
+- Touch-friendly UI
+
+---
+
+## 📸 Screenshots
+
+| Feature | Preview |
+|--------|---------|
+| **Dashboard** | ![Dashboard](docs/screenshots/desktop-dashboard.png) |
+| **Route Planner** | ![Route](docs/screenshots/route-optimization.png) |
+| **Mobile PWA** | ![Mobile](docs/screenshots/mobile-pwa.png) |
+| **Customer View** | ![Customers](docs/screenshots/customer-management.png) |
 
 ---
 
 ## 🚀 Deployment
 
-### Vercel (Recommended)
+### With Vercel
 
 ```bash
 npm run build
 vercel --prod
 ```
 
-### Environment Variables for Production
+### Production Env Example
 
 ```env
-DATABASE_URL="postgresql://production_db_url"
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="production_maps_key"
+DATABASE_URL="postgres://..."
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="prod_key"
 NEXT_PUBLIC_APP_URL="https://yourdomain.com"
 ```
 
 ---
 
-## 📈 Performance Metrics
+## 📈 Performance
 
-- **Lighthouse Score**: 95+ (Performance, Accessibility, Best Practices, SEO)
-- **Core Web Vitals**: All metrics in green
-- **Bundle Size**: < 250kb gzipped
-- **First Load**: < 2 seconds on 3G
+| Metric              | Value     |
+|---------------------|-----------|
+| Lighthouse Score    | 95+       |
+| First Load          | < 2s      |
+| Bundle Size         | < 250 KB  |
+| Core Web Vitals     | Green ✅   |
 
 ---
 
 ## 🌍 Internationalization
 
-### Current Languages
-- **🇹🇷 Turkish** - Primary interface language
-- **🇺🇸 English** - Documentation and technical content
+| Language | Coverage |
+|----------|----------|
+| 🇹🇷 Turkish | App Interface |
+| 🇺🇸 English | Documentation |
+
+---
+
+## 💼 Portfolio Highlights
+
+✅ End-to-End Product Development  
+✅ Mastery of Modern Web Stack  
+✅ Secure Auth & Role Management  
+✅ Real-Time Maps Integration  
+✅ Mobile-First UX with PWA  
+✅ AI-Assisted Fullstack Engineering  
+✅ Clean Documentation & Architecture
+
+> 🎯 *Ideal for showcasing to recruiters and hiring managers.*
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Licensed under the [MIT License](LICENSE).
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 Acknowledgements
 
-### AI Development
-- **Claude Code** by Anthropic - Primary development assistant
-- **Human-AI Collaboration** - Demonstrating future of software development
-
-### Technologies
-- **Next.js Team** - Exceptional React framework
-- **Vercel** - Deployment and hosting platform
-- **Google Maps** - Location services and routing
-- **Railway** - Database hosting
-- **Tailwind CSS** - Utility-first styling
+- 🤖 **Claude AI** — Primary coding assistant
+- 🧑‍💻 **Human-AI Workflow** — Concept to deployment collaboration
+- 🗺️ **Google Maps** — Route & geolocation services
+- 🎨 **Tailwind CSS** — Interface styling
+- ⚡ **Vercel** — Cloud hosting
 
 ---
 
-## 🎯 Portfolio Highlights
+<p align="center">
+  Built with ❤️ and 🤖 AI in Turkey  
+  <br/>
+  <em>A case study in future-forward software development.</em>
+</p>
 
-### For Recruiters & Employers
-
-This project demonstrates:
-
-- ✅ **Full-Stack Proficiency** - End-to-end application development
-- ✅ **Modern Tech Stack** - Latest React, Next.js, and TypeScript
-- ✅ **Mobile-First Design** - PWA with offline capabilities
-- ✅ **API Integration** - Google Maps, databases, and external services
-- ✅ **Performance Optimization** - Fast loading and smooth interactions
-- ✅ **Professional UI/UX** - Production-ready design system
-- ✅ **AI Collaboration** - Future-forward development approach
-
-### Business Impact
-
-- 📈 **Route Efficiency** - 25-40% reduction in travel time
-- 💰 **Cost Savings** - Fuel and time optimization
-- 📱 **Mobile Accessibility** - Field workers can use any device
-- 📊 **Data-Driven Decisions** - Route analytics and reporting
-- 🌱 **Scalable Solution** - Ready for business growth
+<p align="center">
+  ⭐ <a href="https://github.com/cihanayindi/akilli-rota">Star this Repo</a> &nbsp;|&nbsp;
+  🚀 <a href="https://akillirota.vercel.app">Live Demo</a>
+</p>
 
 ---
-
-## 📸 Screenshots
-
-### Desktop Experience
-![Desktop Dashboard](docs/screenshots/desktop-dashboard.png)
-*Route management dashboard with optimization tools*
-
-### Route Optimization
-![Route Optimization](docs/screenshots/route-optimization.png)
-*Interactive map with optimized route planning*
-
-### Mobile PWA
-![Mobile Experience](docs/screenshots/mobile-pwa.png)
-*Progressive Web App with native-like experience*
-
-### Customer Management
-![Customer Management](docs/screenshots/customer-management.png)
-*Comprehensive customer database with search*
-
----
-
-<div align="center">
-
-**Built with ❤️ and 🤖 AI in Turkey**
-
-*Showcasing the future of human-AI collaborative development*
-
-[⭐ Star this repository](https://github.com/yourusername/akilli-rota) | [🚀 View Live Demo](https://akilli-rota.vercel.app)
-
-</div>
